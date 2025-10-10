@@ -1,0 +1,30 @@
+name: Tests
+run-name: Deployed by @${{ github.actor }}
+
+on:
+  push:
+    paths:
+      - 'models/*'
+
+jobs:
+  job1:
+    name: Test 1
+    runs-on: ubuntu-latest
+    # container: docker://dvcorg/cml-py3:latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: simple-test
+        env:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+
+          # Your ML workflow goes here
+          pip install -r requirements.txt
+          python test.py
+  job2:
+    name: Test 2
+    needs: job1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dummy step
+        run: echo "Job 1 completed, now in Job 2"

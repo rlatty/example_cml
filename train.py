@@ -3,6 +3,8 @@ from sklearn.metrics import ConfusionMatrixDisplay
 import matplotlib.pyplot as plt
 import json
 import os
+
+import pickle
 import numpy as np
 
 # Read in data
@@ -12,8 +14,8 @@ X_test = np.genfromtxt("data/test_features.csv")
 y_test = np.genfromtxt("data/test_labels.csv")
 
 # Fit a model
-depth = 2
-clf = RandomForestClassifier(max_depth=depth)
+depth = 5
+clf = RandomForestClassifier(max_depth=depth, random_state=0)
 clf.fit(X_train, y_train)
 
 acc = clf.score(X_test, y_test)
@@ -26,3 +28,6 @@ disp = ConfusionMatrixDisplay.from_estimator(
     clf, X_test, y_test, normalize="true", cmap=plt.cm.Blues
 )
 plt.savefig("plot.png")
+
+filename = 'models/model.pkl'
+pickle.dump(clf, open(filename, 'wb'))
