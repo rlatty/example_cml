@@ -10,7 +10,7 @@ jobs:
   job1:
     name: Test 1
     runs-on: ubuntu-latest
-    container: docker://dvcorg/cml-py3:latest
+    # container: docker://dvcorg/cml-py3:latest
     steps:
       - uses: actions/checkout@v3
       - name: simple-test
@@ -24,3 +24,7 @@ jobs:
   job2:
     name: Test 2
     needs: job1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dummy step
+        run: echo "Job 1 completed, now in Job 2"
