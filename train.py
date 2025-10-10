@@ -3,6 +3,8 @@ from sklearn.metrics import ConfusionMatrixDisplay
 import matplotlib.pyplot as plt
 import json
 import os
+
+import pickle
 import numpy as np
 
 # Read in data
@@ -26,3 +28,6 @@ disp = ConfusionMatrixDisplay.from_estimator(
     clf, X_test, y_test, normalize="true", cmap=plt.cm.Blues
 )
 plt.savefig("plot.png")
+
+filename = 'models/model.pkl'
+pickle.dump(clf, open(filename, 'wb'))
