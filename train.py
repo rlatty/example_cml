@@ -15,7 +15,7 @@ y_test = np.genfromtxt("data/test_labels.csv")
 
 # Fit a model
 depth = 5
-clf = RandomForestClassifier(max_depth=depth)
+clf = RandomForestClassifier(max_depth=depth, random_state=0)
 clf.fit(X_train, y_train)
 
 acc = clf.score(X_test, y_test)
