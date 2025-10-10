@@ -1,8 +1,7 @@
 name: Tests
+run-name: Deployed by @${{ github.actor }}
 on:
   push:
-    # branches:
-    #   - 'experiment'
     paths:
       - 'models/*'
 jobs:
