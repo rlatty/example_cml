@@ -6,9 +6,9 @@ on:
       - 'models/*'
 jobs:
   job1:
-    name: Test n°1
+    name: Test 1
     runs-on: [ubuntu-latest]
-    # container: docker://dvcorg/cml-py3:latest
+    container: docker://dvcorg/cml-py3:latest
     steps:
       - uses: actions/checkout@v2
       - name: simple-test
@@ -20,5 +20,5 @@ jobs:
           pip install -r requirements.txt
           python test.py
   job2:
-    name: Job n°2
+    name: Test 2
     needs: job1
